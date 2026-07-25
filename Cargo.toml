@@ -1,0 +1,13 @@
+[package]
+name = "fmode"
+version = "0.1.0"
+edition = "2021"
+authors = ["Elias Lindqvist"]
+description = "Report and normalize POSIX file permission bits"
+license = "MIT"
+
+[lib]
+name = "fmode"
+path = "src/lib.rs"
+
+[dependencies]
