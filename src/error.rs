@@ -42,3 +42,29 @@ impl fmt::Display for ModeError {
 }
 
 impl std::error::Error for ModeError {}
+
+#[cfg(test)]
+mod tests {
+    use super::ModeError;
+
+    #[test]
+    fn mismatch_message_uses_octal() {
+        let error = ModeError::CheckMismatch {
+            expected: 0o644,
+            actual: 0o666,
+        };
+        assert_eq!(error.to_string(), "expected 0o644 but found 0o666");
+    }
+
+    #[test]
+    fn missing_value_names_the_flag() {
+        let error = ModeError::MissingValue { flag: "--umask" };
+        assert_eq!(error.to_string(), "--umask needs a value");
+    }
+
+    #[test]
+    fn invalid_digit_keeps_position() {
+        let error = ModeError::InvalidDigit { ch: '9', index: 1 };
+        assert_eq!(error.to_string(), "invalid digit '9' at position 1");
+    }
+}
